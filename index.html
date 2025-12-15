@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Asad Travel Agency — Home</title>
+ 
+  <meta name="description" content="Asad Travel Agency — curated trips, local experiences, and exclusive offers.">
+</head>
+<style>
+/* Asad Travel Agency — styles.css */
+/* Simple responsive layout with sequential card animations */
+
+:root{
+  --max-width: 1100px;
+  --accent: #0a7ddf;
+  --muted: #6b7280;
+  --bg: #f7fbff;
+  --card-bg: #fff;
+  --radius: 10px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color:#0f172a;
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+}
+
+.container{max-width:var(--max-width);margin:0 auto;padding:1.25rem}
+
+.header-inner, .footer-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;
+}
+
+.site-header{background:linear-gradient(90deg, rgba(10,125,223,0.06), transparent);border-bottom:1px solid rgba(15,23,42,0.04)}
+.brand{display:flex;align-items:center;text-decoration:none;color:inherit}
+.logo{width:44px;height:44px;margin-right:.5rem}
+.brand-name{font-weight:700}
+
+.main-nav a{margin-left:1rem;text-decoration:none;color:var(--muted)}
+.nav-toggle{display:none;background:none;border:0;font-size:1.2rem}
+
+.hero{padding:2rem 0}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:center}
+.hero-text h1{font-size:clamp(1.6rem,2.5vw,2.4rem);margin:0}
+.lead{color:var(--muted);margin:.5rem 0 1rem}
+.hero-image img{width:100%;border-radius:12px;display:block;height:300px;object-fit:cover;box-shadow:0 10px 30px rgba(15,23,42,0.07)}
+
+.btn{background:transparent;border:1px solid rgba(15,23,42,0.08);padding:.5rem .85rem;border-radius:8px;text-decoration:none;color:inherit;display:inline-block}
+.btn-primary{background:var(--accent);color:white;border-color:transparent}
+.btn-sm{padding:.4rem .6rem;font-size:.9rem}
+
+.featured{padding:2rem 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1rem}
+.card{background:var(--card-bg);border-radius:var(--radius);overflow:hidden;box-shadow:0 8px 24px rgba(15,23,42,0.06);transform:translateY(10px);opacity:0;transition:all .6s ease}
+.card-media{position:relative}
+.card-media img{display:block;width:100%;height:160px;object-fit:cover}
+.card-number{position:absolute;left:10px;top:10px;background:rgba(0,0,0,0.6);color:white;padding:.35rem .55rem;border-radius:6px;font-weight:700}
+
+.card-body{padding:1rem}
+.card h3{margin:0 0 .35rem}
+
+.reasons{display:flex;flex-direction:column;gap:.5rem;color:var(--muted);margin:1rem 0}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:1.25rem 0}
+.dest-card{background:var(--card-bg);border-radius:10px;overflow:hidden;box-shadow:0 8px 24px rgba(15,23,42,0.06)}
+.dest-card img{width:100%;height:160px;object-fit:cover;display:block}
+.dest-meta{padding:1rem}
+
+.offers-list{list-style:none;padding:0;margin:1rem 0}
+.offers-list .offer{background:white;padding:.75rem 1rem;border-radius:10px;margin-bottom:.6rem;box-shadow:0 6px 18px rgba(15,23,42,0.04)}
+
+.contact-form{display:grid;gap:.75rem;max-width:700px}
+.contact-form label{display:block;font-size:.95rem}
+.contact-form input, .contact-form textarea{width:100%;padding:.6rem .75rem;border-radius:8px;border:1px solid rgba(15,23,42,0.08);font-size:1rem}
+.form-actions{display:flex;gap:.5rem;margin-top:.6rem}
+.form-msg{margin-top:.75rem;color:var(--accent);font-weight:600}
+
+.site-footer{margin-top:2rem;padding:1.25rem 0;border-top:1px solid rgba(15,23,42,0.04);background:transparent}
+.footer-inner{display:flex;justify-content:space-between;align-items:center}
+
+/* Sequential reveal animation for cards: each .card has data-index and we use CSS var to delay */
+.card[data-index]{
+  --i: calc(attr(data-index number) - 1);
+  animation: cardIn .6s ease forwards;
+  animation-delay: calc(var(--i) * 120ms);
+}
+@keyframes cardIn{
+  to{transform:none;opacity:1}
+}
+
+/* Make nth-child fallback for browsers without attr() calculation */
+.cards .card:nth-child(1){animation-delay:0ms}
+.cards .card:nth-child(2){animation-delay:120ms}
+.cards .card:nth-child(3){animation-delay:240ms}
+.cards .card:nth-child(4){animation-delay:360ms}
+.cards .card:nth-child(5){animation-delay:480ms}
+
+/* Responsive */
+@media (max-width:900px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-image img{height:220px}
+  .nav-toggle{display:block}
+  .main-nav{display:none}
+  .main-nav a{margin:0 0 0 0}
+}
+</style>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <!-- small inline SVG logo -->
+        <img src="assets/logo.svg" alt="Asad Travel Agency logo" class="logo">
+        <span class="brand-name">Asad Travel Agency</span>
+      </a>
+
+      <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="mainNav">
+        ☰
+      </button>
+
+      <nav id="mainNav" class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="02-destinations.html">Destinations</a>
+        <a href="03-offers.html" aria-label="View our offers page">Offers</a>
+        <a href="04-contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1>Explore the world with Asad Travel Agency</h1>
+          <p class="lead">Curated trips, local insights, and exclusive deals — designed uniquely for you.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="02-destinations.html">View Destinations</a>
+            <a class="btn" href="03-offers.html">See Offers</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=60&auto=format&fit=crop" alt="Beach travel" />
+        </div>
+      </div>
+    </section>
+
+    <section class="featured container">
+      <h2>Featured Packages</h2>
+      <p class="muted">Unique, sequentially organized trips — pick by number or mood.</p>
+
+      <div class="cards" id="featuredCards">
+        <article class="card" data-index="1">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1505765051655-7a8f8b1a4b2f?w=800&q=60&auto=format&fit=crop" alt="City skyline">
+            <span class="card-number">01</span>
+          </div>
+          <div class="card-body">
+            <h3>Urban Discovery — City Skylines</h3>
+            <p>Discover top cities with curated walking tours, food tastings, and rooftop nights.</p>
+            <a class="btn btn-sm" href="02-destinations.html#city">Learn More</a>
+          </div>
+        </article>
+
+        <article class="card" data-index="2">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800&q=60&auto=format&fit=crop" alt="Mountain valley">
+            <span class="card-number">02</span>
+          </div>
+          <div class="card-body">
+            <h3>Nature Escape — Mountains & Trails</h3>
+            <p>Guided hikes, cozy lodges, and starry evenings away from the crowd.</p>
+            <a class="btn btn-sm" href="02-destinations.html#nature">Learn More</a>
+          </div>
+        </article>
+
+        <article class="card" data-index="3">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1549880338-65ddcdfd017b?w=800&q=60&auto=format&fit=crop" alt="Tropical island">
+            <span class="card-number">03</span>
+          </div>
+          <div class="card-body">
+            <h3>Tropical Retreat — Islands & Beaches</h3>
+            <p>Relax, snorkel, and savor sunsets — custom stays with local hosts.</p>
+            <a class="btn btn-sm" href="02-destinations.html#island">Learn More</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="why container">
+      <h2>Why choose Asad?</h2>
+      <ul class="reasons">
+        <li><strong>Local Experts:</strong> Guides and partners in every destination.</li>
+        <li><strong>Tailored Trips:</strong> Unique itineraries built just for you.</li>
+        <li><strong>Transparent Pricing:</strong> No hidden fees — clear & fair.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Asad Travel Agency — All rights reserved.</p>
+      <nav class="footer-nav">
+        <a href="02-destinations.html">Destinations</a>
+        <a href="03-offers.html">Offers</a>
+        <a href="04-contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Year fillers
+  const yrs = [ 'year', 'year2', 'year3', 'year4' ];
+  yrs.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = new Date().getFullYear();
+  });
+
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const mainNav = document.getElementById('mainNav');
+  if (navToggle && mainNav) {
+    navToggle.addEventListener('click', () => {
+      const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!expanded));
+      mainNav.style.display = expanded ? 'none' : 'block';
+    });
+  }
+
+  // Simple form validation & simulated send
+  const form = document.getElementById('contactForm');
+  if (form) {
+    const msg = document.getElementById('formMsg');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = form.querySelector('#name').value.trim();
+      const email = form.querySelector('#email').value.trim();
+      if (!name || !email || !/\S+@\S+\.\S+/.test(email)) {
+        msg.textContent = 'Please enter a valid name and email.';
+        msg.style.color = 'crimson';
+        return;
+      }
+      msg.style.color = '';
+      msg.textContent = 'Sending...';
+      // simulate network
+      setTimeout(() => {
+        msg.style.color = 'green';
+        msg.textContent = 'Thanks, your inquiry has been received — we will reply within 48 hours.';
+        form.reset();
+      }, 900);
+    });
+  }
+
+  // Small accessibility: enable keyboard focus for cards to show sequential order (numbers)
+  document.querySelectorAll('.card, .dest-card').forEach((el, i) => {
+    el.tabIndex = 0;
+    // add sequential aria-label if not present
+    if (!el.getAttribute('aria-label')) {
+      const idx = el.dataset.index || el.dataset.number || (i+1);
+      const title = el.querySelector('h3') ? el.querySelector('h3').textContent.trim() : 'package';
+      el.setAttribute('aria-label', `Item ${idx}: ${title}`);
+    }
+  });
+});
+</script>  
+</body>
+</html>
